@@ -1,0 +1,262 @@
+#include <stdio.h>
+#include <string.h>
+int main()
+{
+    char name[50], source[50], destination[50];
+
+    int age, trainChoice, classChoice, quantity;
+    int baseFare, totalFare, classFare;
+
+    // Welcome Screen
+    printf("\n====================================");
+    printf("\n     RAILWAY TICKET BOOKING SYSTEM");
+    printf("\n====================================");
+
+    // Passenger Details
+    printf("\n\nEnter Passenger Name: ");
+    scanf("%s", name);
+
+    printf("Enter Passenger Age: ");
+    scanf("%d", &age);
+
+    if (age <= 0)
+    {
+        printf("\nInvalid Age!");
+        return 0;
+    }
+
+    // Journey Details
+    printf("\nEnter Source Station: ");
+    scanf("%s", source);
+
+    printf("Enter Destination Station: ");
+    scanf("%s", destination);
+
+    // Check Source
+    if (strcmp(source, "Bangalore") != 0)
+    {
+        printf("\nTrains are not available from this source.");
+        return 0;
+    }
+
+    // Train Selection
+    if (strcmp(destination, "Chennai") == 0)
+    {
+        printf("\n\nAvailable Trains:");
+        printf("\n1. Shatabdi Express");
+        printf("\n2. Intercity Express");
+
+        printf("\n\nSelect Train: ");
+        scanf("%d", &trainChoice);
+
+        if (trainChoice == 1)
+        {
+            baseFare = 600;
+        }
+        else if (trainChoice == 2)
+        {
+            baseFare = 400;
+        }
+        else
+        {
+            printf("\nInvalid Train Selection!");
+            return 0;
+        }
+    }
+
+    else if (strcmp(destination, "Mumbai") == 0)
+    {
+        printf("\n\nAvailable Trains:");
+        printf("\n1. Udyan Express");
+        printf("\n2. Mumbai Express");
+
+        printf("\n\nSelect Train: ");
+        scanf("%d", &trainChoice);
+
+        if (trainChoice == 1)
+        {
+            baseFare = 700;
+        }
+        else if (trainChoice == 2)
+        {
+            baseFare = 900;
+        }
+        else
+        {
+            printf("\nInvalid Train Selection!");
+            return 0;
+        }
+    }
+
+    else if (strcmp(destination, "Delhi") == 0)
+    {
+        printf("\n\nAvailable Trains:");
+        printf("\n1. Rajdhani Express");
+        printf("\n2. Karnataka Express");
+
+        printf("\n\nSelect Train: ");
+        scanf("%d", &trainChoice);
+
+        if (trainChoice == 1)
+        {
+            baseFare = 1200;
+        }
+        else if (trainChoice == 2)
+        {
+            baseFare = 1000;
+        }
+        else
+        {
+            printf("\nInvalid Train Selection!");
+            return 0;
+        }
+    }
+
+    else if (strcmp(destination, "Hyderabad") == 0)
+    {
+        printf("\n\nAvailable Trains:");
+        printf("\n1. Kachiguda Express");
+        printf("\n2. Garib Rath Express");
+
+        printf("\n\nSelect Train: ");
+        scanf("%d", &trainChoice);
+
+        if (trainChoice == 1)
+        {
+            baseFare = 650;
+        }
+        else if (trainChoice == 2)
+        {
+            baseFare = 800;
+        }
+        else
+        {
+            printf("\nInvalid Train Selection!");
+            return 0;
+        }
+    }
+
+    else if (strcmp(destination, "Kolkata") == 0)
+    {
+        printf("\n\nAvailable Trains:");
+        printf("\n1. Howrah Express");
+        printf("\n2. Humsafar Express");
+
+        printf("\n\nSelect Train: ");
+        scanf("%d", &trainChoice);
+
+        if (trainChoice == 1)
+        {
+            baseFare = 1300;
+        }
+        else if (trainChoice == 2)
+        {
+            baseFare = 1500;
+        }
+        else
+        {
+            printf("\nInvalid Train Selection!");
+            return 0;
+        }
+    }
+
+    else if (strcmp(destination, "Goa") == 0)
+    {
+        printf("\n\nAvailable Trains:");
+        printf("\n1. Vasco Express");
+        printf("\n2. Goa Express");
+
+        printf("\n\nSelect Train: ");
+        scanf("%d", &trainChoice);
+
+        if (trainChoice == 1)
+        {
+            baseFare = 550;
+        }
+        else if (trainChoice == 2)
+        {
+            baseFare = 750;
+        }
+        else
+        {
+            printf("\nInvalid Train Selection!");
+            return 0;
+        }
+    }
+
+    else
+    {
+        printf("\nNo trains available for this destination.");
+        return 0;
+    }
+
+    // Travel Class Selection
+    printf("\n\nAvailable Classes:");
+    printf("\n1. Sleeper");
+    printf("\n2. AC 3 Tier");
+    printf("\n3. AC 2 Tier");
+    printf("\n4. AC First Class");
+
+    printf("\n\nSelect Travel Class: ");
+    scanf("%d", &classChoice);
+
+    if (classChoice == 1)
+    {
+        classFare = 1;
+    }
+    else if (classChoice == 2)
+    {
+        classFare = 2;
+    }
+    else if (classChoice == 3)
+    {
+        classFare = 3;
+    }
+    else if (classChoice == 4)
+    {
+        classFare = 4;
+    }
+    else
+    {
+        printf("\nInvalid Class Selection!");
+        return 0;
+    }
+
+    // Ticket Quantity
+    printf("\nEnter Number of Tickets: ");
+    scanf("%d", &quantity);
+
+    if (quantity <= 0 || quantity > 6)
+    {
+        printf("\nInvalid Ticket Quantity!");
+        return 0;
+    }
+
+    // Fare Calculation
+    totalFare = baseFare * classFare * quantity;
+
+    // Booking Confirmation
+    printf("\n\n====================================");
+    printf("\n        BOOKING CONFIRMATION");
+    printf("\n====================================");
+
+    printf("\nPassenger Name : %s", name);
+    printf("\nPassenger Age  : %d", age);
+    printf("\nSource         : %s", source);
+    printf("\nDestination    : %s", destination);
+
+    printf("\nTrain Choice   : %d", trainChoice);
+
+    printf("\nTravel Class   : %d", classChoice);
+
+    printf("\nTicket Quantity: %d", quantity);
+
+    printf("\nTotal Fare     : Rs. %d", totalFare);
+
+    printf("\n------------------------------------");
+    printf("\nYour Ticket Has Been Booked!");
+    printf("\nThank You!");
+    printf("\n====================================");
+
+    return 0;
+}
